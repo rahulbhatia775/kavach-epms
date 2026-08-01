@@ -32,23 +32,23 @@ export default function EngineTelemetry() {
           <span className="text-[10px] font-label-caps text-primary absolute -top-4 right-0">SIGNAL: CALIBRATED</span>
         </div>
       </div>
-      <div className="flex h-screen w-full relative z-10">
+      <div className="flex flex-col md:flex-row h-screen w-full relative z-10 overflow-hidden">
         {/* Sidebar */}
         <Sidebar />
         {/* Main Content */}
-        <main className="flex-1 flex flex-col overflow-hidden">
-          <header className="flex justify-between items-center w-full px-8 h-16 bg-surface-container/60 backdrop-blur-xl sticky top-0 border-b border-outline-variant/30 shadow-lg shadow-primary/5">
+        <main className="flex-1 flex flex-col overflow-y-auto min-w-0">
+          <header className="flex flex-wrap md:flex-nowrap justify-between items-center w-full px-4 sm:px-6 md:px-8 min-h-16 py-3 md:py-0 bg-surface-container/60 backdrop-blur-xl sticky top-0 border-b border-outline-variant/30 shadow-lg shadow-primary/5 gap-3 z-30">
             <div className="flex flex-col">
-              <h2 className="font-headline-md text-headline-md font-bold uppercase tracking-wider text-primary">505 ARMY BASE WORKSHOP</h2>
+              <h2 className="font-headline-md text-base sm:text-lg md:text-headline-md font-bold uppercase tracking-wider text-primary">505 ARMY BASE WORKSHOP</h2>
               <span className="font-label-caps text-[10px] text-on-surface-variant">TEL_SESSION: 2023-ABW-04-A</span>
             </div>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-6">
               <div className="hidden lg:flex items-center gap-4 bg-surface-container-highest/40 px-4 py-1.5 rounded-full border border-outline-variant/30">
                 <span className="text-[10px] font-label-caps text-on-surface-variant">ENGINE TEST STAND #04</span>
                 <div className="h-4 w-[1px] bg-outline-variant/50"></div>
                 <span className="text-[10px] font-label-caps text-primary">MODE: BENCH_TEST</span>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <button className="p-2 text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all active:scale-95"><span className="material-symbols-outlined">satellite_alt</span></button>
                 <button className="p-2 text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all active:scale-95"><span className="material-symbols-outlined">security</span></button>
                 <button className="flex items-center gap-2 pl-2 pr-1 py-1 rounded-full bg-primary/10 border border-primary/20 active:scale-95 transition-transform">
@@ -60,7 +60,7 @@ export default function EngineTelemetry() {
               </div>
             </div>
           </header>
-          <div className="flex-1 p-8 overflow-y-auto custom-scrollbar">
+          <div className="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto custom-scrollbar max-w-full">
             <div className="grid grid-cols-12 gap-6 max-w-7xl mx-auto">
               {/* Core Telemetry Hero */}
               <div className="col-span-12 lg:col-span-8 glass-panel p-6 rounded-xl relative overflow-hidden flex flex-col gap-6">

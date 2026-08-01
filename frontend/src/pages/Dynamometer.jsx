@@ -107,7 +107,7 @@ export default function Dynamometer() {
   }
 
   return (
-    <div className="flex h-screen w-full relative bg-background text-on-surface font-body-base overflow-hidden">
+    <div className="flex flex-col md:flex-row h-screen w-full relative bg-background text-on-surface font-body-base overflow-hidden">
       <style>{`
         .tactical-glass { background:rgba(32,32,27,0.6); backdrop-filter:blur(12px); border:1px solid rgba(145,146,131,0.2); }
       `}</style>
@@ -115,17 +115,17 @@ export default function Dynamometer() {
       {/* Side Navigation */}
       <Sidebar />
 
-      <div className="flex-1 flex flex-col h-full relative overflow-hidden bg-surface-dim">
+      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0">
         {/* Top App Bar */}
-        <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 h-16 flex items-center justify-between px-8 sticky top-0 z-40 shadow-lg shadow-primary/5">
-          <div className="flex items-center gap-6">
-            <h2 className="font-headline-md text-headline-md font-bold uppercase tracking-wider text-primary">Command Announcements &amp; Schedules</h2>
+        <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 min-h-16 py-3 md:py-0 flex flex-wrap md:flex-nowrap items-center justify-between px-4 sm:px-6 md:px-8 gap-3 z-30 shadow-lg shadow-primary/5">
+          <div className="flex items-center gap-3 sm:gap-6">
+            <h2 className="font-headline-md text-base sm:text-lg md:text-headline-md font-bold uppercase tracking-wider text-primary">Command Announcements &amp; Schedules</h2>
           </div>
           <div>
             {isAdmin && (
               <button
                 onClick={handleOpenAddForm}
-                className="bg-primary hover:bg-primary/95 text-on-primary font-bold px-4 py-2 rounded-sm text-xs tracking-widest flex items-center gap-2"
+                className="bg-primary hover:bg-primary/95 text-on-primary font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-sm text-xs tracking-widest flex items-center gap-2"
               >
                 <span className="material-symbols-outlined text-sm">campaign</span>
                 CREATE BROADCAST
@@ -135,7 +135,7 @@ export default function Dynamometer() {
         </header>
 
         {/* Content */}
-        <main className="flex-1 overflow-y-auto p-8">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 max-w-full">
           <div className="max-w-6xl mx-auto space-y-6">
             {/* Quick Filter Bar */}
             <div className="tactical-glass p-4 rounded border border-outline-variant/20 flex flex-col md:flex-row gap-4 items-center justify-between">

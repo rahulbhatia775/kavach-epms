@@ -80,26 +80,26 @@ export default function Login() {
           <div className="font-label-caps text-label-caps text-primary">NODE_ID: HQ-NORTH-SEC-4</div>
         </div>
       </div>
-      <main className="w-full max-w-lg relative z-20">
-        <div className="flex flex-col items-center mb-10">
-          <div className="flex items-center gap-6 mb-4">
-            <div className="w-20 h-20">
+      <main className="w-full max-w-lg relative z-20 px-2 sm:px-0">
+        <div className="flex flex-col items-center mb-6 sm:mb-10">
+          <div className="flex items-center gap-3 sm:gap-6 mb-3 sm:mb-4">
+            <div className="w-12 sm:w-20 h-12 sm:h-20">
               <img className="w-full h-full object-contain" alt="Official Indian Army crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp0r2dcvoxSahpWSE-_Sldv-NgFupovcUsvs6inV132DduCYowUoSy3ly3pWzncfMW90r8W2KRIBhwIMJ7JCECROXmlGVWGx7kzyutwMtG_dzFV0kyzWamlFw9fqirgR6ljLrpD9isBmombsdTfTYhJbddsLz8ZEfmCPsulfenQF9DTZ6bZhPSnJDXHK16gkX9cEkRgEgXKR3YHRo_WUhsUS5fRbLvdOWXZmD561UYnsVWGY0j7d37x11DfUJqrHa0VKT5VsoTp6g" />
             </div>
-            <div className="h-16 w-px bg-outline-variant/30"></div>
+            <div className="h-12 sm:h-16 w-px bg-outline-variant/30"></div>
             <div className="text-left">
-              <h1 className="font-headline-md text-headline-md font-black text-primary tracking-tighter leading-none">EPMS Portal</h1>
-              <p className="font-label-caps text-label-caps text-on-surface-variant mt-1 tracking-widest uppercase">505 Army Base Workshop</p>
+              <h1 className="font-headline-md text-xl sm:text-headline-md font-black text-primary tracking-tighter leading-none">EPMS Portal</h1>
+              <p className="font-label-caps text-[10px] sm:text-label-caps text-on-surface-variant mt-1 tracking-widest uppercase">505 Army Base Workshop</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded-full border border-outline-variant/30">
+          <div className="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full border border-outline-variant/30">
             <span className="led-indicator bg-primary"></span>
-            <span className="font-label-caps text-[10px] text-primary-fixed uppercase tracking-wider">SECURE LINK ESTABLISHED</span>
+            <span className="font-label-caps text-[9px] sm:text-[10px] text-primary-fixed uppercase tracking-wider">SECURE LINK ESTABLISHED</span>
           </div>
         </div>
-        <div className="glass-panel p-8 rounded-lg tactical-border">
-          <div className="mb-8">
-            <h2 className="font-headline-md text-headline-md text-on-surface font-bold">COMMAND AUTHENTICATION</h2>
+        <div className="glass-panel p-5 sm:p-8 rounded-lg tactical-border">
+          <div className="mb-6 sm:mb-8">
+            <h2 className="font-headline-md text-base sm:text-headline-md text-on-surface font-bold">COMMAND AUTHENTICATION</h2>
             <div className="h-1 w-12 bg-primary mt-2"></div>
           </div>
           <form className="space-y-6" onSubmit={handleSubmit}>

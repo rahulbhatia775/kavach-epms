@@ -1,7 +1,8 @@
+import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 
 export default function Kavach() {
-
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
 
   return (
@@ -16,24 +17,56 @@ export default function Kavach() {
         .glitch-hover:hover { animation:glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite; }
         @keyframes glitch { 0%{transform:translate(0)} 20%{transform:translate(-2px,1px)} 40%{transform:translate(-2px,-1px)} 60%{transform:translate(2px,1px)} 80%{transform:translate(2px,-1px)} 100%{transform:translate(0)} }
       `}</style>
+
       {/* TopNavBar */}
-      <header className="bg-background/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 border-b border-outline-variant/30 shadow-sm">
-        <div className="flex justify-between items-center w-full px-margin-desktop h-20 max-w-container-max mx-auto">
-          <div className="flex items-center gap-4">
-            <img alt="KAVACH Shield Logo" className="h-10 w-10 object-contain" src="/shield-logo.png" />
-            <span className="font-display-lg text-display-lg font-black tracking-tighter text-primary uppercase">KAVACH</span>
+      <header className="bg-background/90 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 border-b border-outline-variant/30 shadow-sm">
+        <div className="flex justify-between items-center w-full px-4 sm:px-8 h-16 sm:h-20 max-w-container-max mx-auto">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded bg-primary/10 border border-primary/30 text-primary flex items-center justify-center"
+              aria-label="Toggle Mobile Menu"
+            >
+              <span className="material-symbols-outlined text-2xl">{mobileMenuOpen ? 'close' : 'menu'}</span>
+            </button>
+            <img alt="KAVACH Shield Logo" className="h-8 sm:h-10 w-8 sm:w-10 object-contain" src="/shield-logo.png" />
+            <span className="font-display-lg text-2xl sm:text-display-lg font-black tracking-tighter text-primary uppercase">KAVACH</span>
           </div>
+
           <nav className="hidden md:flex gap-8">
             <a className="text-on-surface-variant font-medium hover:text-primary transition-colors text-body-base cursor-pointer" onClick={() => navigate('/telemetry')}>Telemetry</a>
             <a className="text-on-surface-variant font-medium hover:text-primary transition-colors text-body-base cursor-pointer" onClick={() => navigate('/tank-overhaul')}>Maintenance</a>
             <a className="text-on-surface-variant font-medium hover:text-primary transition-colors text-body-base cursor-pointer" onClick={() => navigate('/frontline')}>Readiness</a>
             <a className="text-on-surface-variant font-medium hover:text-primary transition-colors text-body-base cursor-pointer" onClick={() => navigate('/engine-telemetry')}>Support</a>
           </nav>
-          <div className="flex items-center gap-4">
-            <button onClick={() => navigate("/enlistment")} className="px-6 py-2 border border-secondary text-secondary font-medium hover:bg-secondary/10 transition-all rounded active:scale-95 duration-150 text-body-base">Registration</button>
-            <button onClick={() => navigate("/login")} className="px-6 py-2 bg-primary text-on-primary font-bold hover:brightness-110 transition-all rounded active:scale-95 duration-150 text-body-base shadow-[0_0_15px_rgba(195,204,140,0.3)]">Command Login</button>
+
+          <div className="flex items-center gap-2 sm:gap-4">
+            <button onClick={() => navigate("/enlistment")} className="hidden sm:inline-block px-4 sm:px-6 py-1.5 sm:py-2 border border-secondary text-secondary font-medium hover:bg-secondary/10 transition-all rounded text-xs sm:text-body-base">Registration</button>
+            <button onClick={() => navigate("/login")} className="px-4 sm:px-6 py-1.5 sm:py-2 bg-primary text-on-primary font-bold hover:brightness-110 transition-all rounded text-xs sm:text-body-base shadow-[0_0_15px_rgba(195,204,140,0.3)]">Login</button>
           </div>
         </div>
+
+        {/* Mobile Menu Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-[#13140f]/95 border-b border-outline-variant/30 px-6 py-4 flex flex-col gap-4 animate-in slide-in-from-top duration-200">
+            <a className="text-on-surface-variant font-medium hover:text-primary transition-colors text-sm py-1 cursor-pointer flex items-center gap-2" onClick={() => { setMobileMenuOpen(false); navigate('/telemetry') }}>
+              <span className="material-symbols-outlined text-primary text-sm">biotech</span> Telemetry &amp; Testing
+            </a>
+            <a className="text-on-surface-variant font-medium hover:text-primary transition-colors text-sm py-1 cursor-pointer flex items-center gap-2" onClick={() => { setMobileMenuOpen(false); navigate('/tank-overhaul') }}>
+              <span className="material-symbols-outlined text-primary text-sm">grid_view</span> Fleet Maintenance
+            </a>
+            <a className="text-on-surface-variant font-medium hover:text-primary transition-colors text-sm py-1 cursor-pointer flex items-center gap-2" onClick={() => { setMobileMenuOpen(false); navigate('/frontline') }}>
+              <span className="material-symbols-outlined text-primary text-sm">engineering</span> Workforce Readiness
+            </a>
+            <a className="text-on-surface-variant font-medium hover:text-primary transition-colors text-sm py-1 cursor-pointer flex items-center gap-2" onClick={() => { setMobileMenuOpen(false); navigate('/engine-telemetry') }}>
+              <span className="material-symbols-outlined text-primary text-sm">psychology</span> AI Engine Assistant
+            </a>
+            <div className="pt-2 border-t border-outline-variant/20 flex flex-col gap-2">
+              <button onClick={() => { setMobileMenuOpen(false); navigate("/enlistment") }} className="w-full py-2 border border-secondary text-secondary font-medium text-xs rounded">Enlistment Registration</button>
+              <button onClick={() => { setMobileMenuOpen(false); navigate("/login") }} className="w-full py-2 bg-primary text-on-primary font-bold text-xs rounded">Command Login</button>
+            </div>
+          </div>
+        )}
       </header>
       <main className="flex-grow pt-20">
         {/* Hero Section */}

@@ -156,12 +156,12 @@ export default function OfficerLetters() {
       {/* Sidebar Navigation */}
       <Sidebar className="no-print" />
 
-      <div className="flex-1 flex flex-col h-full overflow-hidden bg-surface-dim">
+      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0">
         
         {/* Header bar */}
-        <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 h-16 flex items-center justify-between px-8 z-40 shadow-lg no-print">
-          <div className="flex items-center gap-6">
-            <h2 className="font-headline-md text-headline-md font-bold uppercase tracking-wider text-primary">OFFICER DOCUMENT GENERATOR</h2>
+        <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 min-h-16 py-3 md:py-0 flex flex-wrap md:flex-nowrap items-center justify-between px-4 sm:px-6 md:px-8 gap-3 z-30 shadow-lg no-print">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-6">
+            <h2 className="font-headline-md text-base sm:text-lg md:text-headline-md font-bold uppercase tracking-wider text-primary">OFFICER DOCUMENT GENERATOR</h2>
             <span className="text-[10px] font-mono bg-khaki/10 text-khaki border border-khaki/25 px-2 py-0.5 rounded">
               ADMIN CONTROL PANEL
             </span>
@@ -169,7 +169,7 @@ export default function OfficerLetters() {
           <div>
             <button
               onClick={handlePrint}
-              className="border border-khaki/50 bg-khaki/10 hover:bg-khaki/20 text-khaki font-bold px-4 py-2 rounded-sm text-xs tracking-widest flex items-center gap-2 transition-all"
+              className="border border-khaki/50 bg-khaki/10 hover:bg-khaki/20 text-khaki font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-sm text-xs tracking-widest flex items-center gap-2 transition-all"
             >
               <span className="material-symbols-outlined text-sm">print</span>
               PRINT DOCUMENT
@@ -178,7 +178,7 @@ export default function OfficerLetters() {
         </header>
 
         {/* Content Canvas */}
-        <main className="flex-1 overflow-hidden flex flex-col md:flex-row no-print">
+        <main className="flex-1 overflow-y-auto flex flex-col md:flex-row no-print max-w-full">
           
           {/* Left Panel: Form controls */}
           <div className="w-full md:w-1/2 p-6 border-r border-outline-variant/20 overflow-y-auto space-y-6">

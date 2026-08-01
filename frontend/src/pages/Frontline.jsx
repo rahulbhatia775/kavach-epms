@@ -206,12 +206,15 @@ export default function Frontline() {
             border-color: #888888 !important;
           }
           #printable-report div[class*='border-b'] {
-            border-bottom: 1.5px solid #333333 !important;
+          main, main * { visibility: visible; }
+          main {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100% !important;
+            background: white !important;
+            color: black !important;
           }
-          #printable-report div[class*='border-t'] {
-            border-top: 1px solid #666666 !important;
-          }
-          .report-modal-backdrop { background: transparent !important; backdrop-filter: none !important; }
           .no-print { display: none !important; }
         }
       `}</style>
@@ -219,17 +222,17 @@ export default function Frontline() {
       {/* Side Navigation */}
       <Sidebar className="no-print" />
 
-      <div className="flex-1 flex flex-col h-full relative overflow-hidden bg-surface-dim">
+      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0">
         {/* Top App Bar */}
-        <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 h-16 flex items-center justify-between px-8 sticky top-0 z-40 shadow-lg shadow-primary/5 no-print">
-          <div className="flex items-center gap-6">
-            <h2 className="font-headline-md text-headline-md font-bold uppercase tracking-wider text-primary">Workforce &amp; Attendance</h2>
+        <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 min-h-16 py-3 md:py-0 flex flex-wrap md:flex-nowrap items-center justify-between px-4 sm:px-6 md:px-8 gap-3 z-30 shadow-lg shadow-primary/5 no-print">
+          <div className="flex items-center gap-3 sm:gap-6">
+            <h2 className="font-headline-md text-base sm:text-lg md:text-headline-md font-bold uppercase tracking-wider text-primary">Workforce &amp; Attendance</h2>
           </div>
           <div>
             {isAdmin && (
               <button
                 onClick={handleOpenAddForm}
-                className="bg-primary hover:bg-primary/95 text-on-primary font-bold px-4 py-2 rounded-sm text-xs tracking-widest flex items-center gap-2"
+                className="bg-primary hover:bg-primary/95 text-on-primary font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-sm text-xs tracking-widest flex items-center gap-2"
               >
                 <span className="material-symbols-outlined text-sm">person_add</span>
                 ENLIST WORKER
@@ -239,7 +242,7 @@ export default function Frontline() {
         </header>
 
         {/* Content */}
-        <main className="flex-1 overflow-y-auto p-8 no-print">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 no-print max-w-full">
           <div className="max-w-7xl mx-auto space-y-6">
             {/* KPI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-6 gap-4">

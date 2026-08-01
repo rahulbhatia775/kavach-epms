@@ -57,20 +57,20 @@ export default function Enlistment() {
   return (
     <div className="bg-background text-on-background font-body-base selection:bg-primary selection:text-on-primary min-h-screen flex flex-col overflow-x-hidden">
       {/* Top Bar */}
-      <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 sticky top-0 z-50 flex justify-between items-center w-full px-8 h-16 shadow-lg shadow-primary/5">
-        <div className="flex items-center gap-4">
-          <span className="font-headline-md text-headline-md font-black text-primary tracking-tighter">ARMOR-DT</span>
-          <div className="h-6 w-[1px] bg-outline-variant/50"></div>
-          <span className="font-label-caps text-label-caps text-on-surface-variant">PERSONNEL_ENLISTMENT_PORTAL</span>
+      <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 sticky top-0 z-50 flex flex-wrap md:flex-nowrap justify-between items-center w-full px-4 sm:px-6 md:px-8 min-h-16 py-2 sm:py-0 shadow-lg shadow-primary/5 gap-2">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <span className="font-headline-md text-base sm:text-headline-md font-black text-primary tracking-tighter">ARMOR-DT</span>
+          <div className="h-4 sm:h-6 w-[1px] bg-outline-variant/50"></div>
+          <span className="font-label-caps text-[10px] sm:text-label-caps text-on-surface-variant">PERSONNEL_ENLISTMENT_PORTAL</span>
         </div>
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-3 sm:gap-6">
           <div className="hidden md:flex gap-4">
             <span className="text-primary font-bold border-b-2 border-primary py-4">REGISTRATION</span>
             <span className="text-on-surface-variant font-medium hover:text-primary transition-all duration-300 py-4 cursor-pointer">VERIFICATION</span>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="material-symbols-outlined text-primary">security</span>
-            <span className="font-data-numeric text-data-numeric text-secondary">ENCRYPTED_LINK: ACTIVE</span>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span className="material-symbols-outlined text-primary text-sm sm:text-base">security</span>
+            <span className="font-data-numeric text-[10px] sm:text-data-numeric text-secondary">ENCRYPTED_LINK: ACTIVE</span>
           </div>
         </div>
       </header>

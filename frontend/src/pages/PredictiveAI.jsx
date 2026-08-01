@@ -718,26 +718,26 @@ Return JSON format strictly:
         <div className="absolute -top-32 -right-32 w-96 h-96 border border-primary/20 rounded-full animate-spin" style={{ animationDuration: '30s' }}></div>
       </div>
 
-      <div className="flex flex-1 relative z-10 overflow-hidden">
+      <div className="flex flex-col md:flex-row flex-1 relative z-10 overflow-hidden w-full">
         <Sidebar />
 
-        <main className="flex-1 flex flex-col h-screen overflow-y-auto custom-scrollbar">
+        <main className="flex-1 flex flex-col h-screen overflow-y-auto custom-scrollbar w-full min-w-0">
           {/* Header Bar */}
-          <header className="flex flex-wrap justify-between items-center px-8 py-4 bg-surface-container/80 backdrop-blur-xl border-b border-outline-variant/30 sticky top-0 z-40 shadow-xl">
-            <div className="flex items-center gap-4">
-              <div className="p-2.5 bg-primary/10 border border-primary/30 rounded-lg text-primary">
-                <span className="material-symbols-outlined text-2xl">psychology</span>
+          <header className="flex flex-wrap justify-between items-center px-4 sm:px-6 md:px-8 py-3 sm:py-4 bg-surface-container/80 backdrop-blur-xl border-b border-outline-variant/30 sticky top-0 z-30 shadow-xl gap-3">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <div className="p-2 sm:p-2.5 bg-primary/10 border border-primary/30 rounded-lg text-primary">
+                <span className="material-symbols-outlined text-xl sm:text-2xl">psychology</span>
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="font-headline-md text-xl font-bold tracking-tight text-on-surface uppercase">PREDICTIVE AI ENGINE DIAGNOSTICS</h1>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h1 className="font-headline-md text-base sm:text-lg md:text-xl font-bold tracking-tight text-on-surface uppercase">PREDICTIVE AI ENGINE DIAGNOSTICS</h1>
                   {isAdmin && (
                     <span className="px-2 py-0.5 bg-secondary/20 border border-secondary/40 text-secondary text-[10px] font-label-caps font-bold rounded">
                       ADMIN COMMAND MODE
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-on-surface-variant font-label-caps flex items-center gap-2">
+                <p className="text-[10px] sm:text-xs text-on-surface-variant font-label-caps flex flex-wrap items-center gap-2">
                   <span>ARMOR-DT AI SYSTEM</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
                   <span className="text-primary font-bold">MODEL: GEMINI-FLASH-LATEST</span>

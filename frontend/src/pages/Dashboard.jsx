@@ -976,26 +976,26 @@ export default function Dashboard() {
   )
 
   return (
-    <div className="flex h-screen bg-background text-on-background overflow-hidden font-body">
+    <div className="flex flex-col md:flex-row h-screen bg-background text-on-background overflow-hidden font-body w-full">
       <Sidebar />
 
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-surface-container-low via-background to-background">
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-surface-container-low via-background to-background w-full">
 
         {/* Top Operational Status Header */}
-        <header className="h-16 border-b border-outline-variant/30 px-6 flex items-center justify-between bg-surface-container-lowest/80 backdrop-blur-md z-10">
+        <header className="min-h-16 py-3 md:py-0 border-b border-outline-variant/30 px-4 sm:px-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-3 bg-surface-container-lowest/80 backdrop-blur-md z-10">
           <div className="flex items-center gap-3">
-            <span className="material-symbols-outlined text-primary text-2xl animate-pulse">shield</span>
+            <span className="material-symbols-outlined text-primary text-xl sm:text-2xl animate-pulse">shield</span>
             <div>
-              <h1 className="text-sm font-label-caps text-on-surface font-bold tracking-wider uppercase">
+              <h1 className="text-xs sm:text-sm font-label-caps text-on-surface font-bold tracking-wider uppercase">
                 {currentUser?.role === 'Admin' ? 'HQ COMMAND DIRECTORATE // GENERAL DASHBOARD' : 'OFFICER TACTICAL COMMAND DESK'}
               </h1>
-              <p className="text-[10px] font-label-caps text-outline flex items-center gap-2">
+              <p className="text-[9px] sm:text-[10px] font-label-caps text-outline flex items-center gap-2">
                 <span>505 ARMY BASE WORKSHOP</span> • <span>TACTICAL DIVISION</span>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-data-numeric">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-data-numeric">
             {/* Live Clock & DEFCON */}
             <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded border border-outline-variant/30">
               <span className="w-2 h-2 rounded-full bg-[#00ff41] animate-ping"></span>
@@ -1004,10 +1004,10 @@ export default function Dashboard() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-label-caps px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/30 font-bold">
+              <span className="text-[9px] sm:text-[10px] font-label-caps px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/30 font-bold">
                 {currentUser?.role === 'Admin' ? 'ACCESS LEVEL: DIRECTORY ADMIN' : `DUTY ROLE: ${currentUser?.role?.toUpperCase() || 'OFFICER'}`}
               </span>
-              <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center font-bold text-primary text-xs">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center font-bold text-primary text-xs">
                 {currentUser?.username ? currentUser.username.substring(0, 2).toUpperCase() : 'CO'}
               </div>
             </div>

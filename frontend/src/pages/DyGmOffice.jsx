@@ -222,7 +222,7 @@ export default function DyGmOffice() {
   const finalInspectionPending = Math.round(tanks.length * 0.08)
 
   return (
-    <div className="flex h-screen w-full relative bg-background text-on-surface font-body-base overflow-hidden">
+    <div className="flex flex-col md:flex-row h-screen w-full relative bg-background text-on-surface font-body-base overflow-hidden">
       <style>{`
         .tactical-glass { background: rgba(22, 23, 17, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(145, 146, 131, 0.25); }
         .whiteboard-box { border-left: 3px solid #d6c692; }
@@ -259,20 +259,20 @@ export default function DyGmOffice() {
       {/* Sidebar navigation */}
       <Sidebar className="no-print" />
 
-      <div className="flex-1 flex flex-col h-full overflow-hidden bg-surface-dim">
+      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0">
         {/* Header bar */}
-        <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 h-16 flex items-center justify-between px-8 z-40 shadow-lg no-print">
-          <div className="flex items-center gap-6">
-            <h2 className="font-headline-md text-headline-md font-bold uppercase tracking-wider text-primary">Dy GM ERG Office Dashboard</h2>
+        <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 min-h-16 py-3 md:py-0 flex flex-wrap md:flex-nowrap items-center justify-between px-4 sm:px-6 md:px-8 gap-3 z-30 shadow-lg no-print">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-6">
+            <h2 className="font-headline-md text-base sm:text-lg md:text-headline-md font-bold uppercase tracking-wider text-primary">Dy GM ERG Office Dashboard</h2>
             <span className="text-[10px] font-mono bg-primary/10 text-primary border border-primary/25 px-2 py-0.5 rounded animate-pulse">
               LIVE WHITEBOARD STATUS SYNC
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {isAdmin && (
               <button
                 onClick={openEditor}
-                className="bg-khaki/10 border border-khaki/40 hover:bg-khaki/20 text-khaki font-bold px-3 py-1.5 rounded-sm text-xs tracking-wider flex items-center gap-2"
+                className="bg-khaki/10 border border-khaki/40 hover:bg-khaki/20 text-khaki font-bold px-2.5 sm:px-3 py-1.5 rounded-sm text-xs tracking-wider flex items-center gap-1.5"
               >
                 <span className="material-symbols-outlined text-sm">edit_note</span>
                 CHANGE BOARD
@@ -280,14 +280,14 @@ export default function DyGmOffice() {
             )}
             <button
               onClick={fetchData}
-              className="border border-primary/40 hover:bg-primary/10 text-primary font-bold px-3 py-1.5 rounded-sm text-xs tracking-wider flex items-center gap-2"
+              className="border border-primary/40 hover:bg-primary/10 text-primary font-bold px-2.5 sm:px-3 py-1.5 rounded-sm text-xs tracking-wider flex items-center gap-1.5"
             >
               <span className="material-symbols-outlined text-sm">sync</span>
               SYNC BOARD
             </button>
             <button
               onClick={handlePrint}
-              className="border border-khaki/40 hover:bg-khaki/10 text-khaki font-bold px-3 py-1.5 rounded-sm text-xs tracking-wider flex items-center gap-2"
+              className="border border-khaki/40 hover:bg-khaki/10 text-khaki font-bold px-2.5 sm:px-3 py-1.5 rounded-sm text-xs tracking-wider flex items-center gap-1.5"
             >
               <span className="material-symbols-outlined text-sm">print</span>
               PRINT BOARD
@@ -296,7 +296,7 @@ export default function DyGmOffice() {
         </header>
 
         {/* Content canvas */}
-        <main className="flex-1 overflow-y-auto p-8 space-y-6">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-6 max-w-full">
           {/* Top level KPI cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Manpower KPI */}
