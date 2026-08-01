@@ -718,10 +718,10 @@ Return JSON format strictly:
         <div className="absolute -top-32 -right-32 w-96 h-96 border border-primary/20 rounded-full animate-spin" style={{ animationDuration: '30s' }}></div>
       </div>
 
-      <div className="flex flex-col md:flex-row flex-1 relative z-10 overflow-hidden w-full">
+      <div className="flex flex-col md:flex-row flex-1 relative z-10 overflow-hidden w-full min-h-screen md:h-screen">
         <Sidebar />
 
-        <main className="flex-1 flex flex-col h-screen overflow-y-auto custom-scrollbar w-full min-w-0">
+        <main className="flex-1 flex flex-col min-h-0 md:h-full overflow-y-auto custom-scrollbar w-full min-w-0 pt-14 md:pt-0">
           {/* Header Bar */}
           <header className="flex flex-wrap justify-between items-center px-4 sm:px-6 md:px-8 py-3 sm:py-4 bg-surface-container/80 backdrop-blur-xl border-b border-outline-variant/30 sticky top-0 z-30 shadow-xl gap-3">
             <div className="flex items-center gap-3 sm:gap-4">
@@ -789,12 +789,12 @@ Return JSON format strictly:
 
           {/* Critical Alerts Banner (If active) */}
           {alerts.length > 0 && (
-            <div className="mx-8 mt-6 p-4 bg-error-container/40 border border-error/50 rounded-xl flex items-center justify-between shadow-2xl animate-bounce-short">
+            <div className="mx-4 sm:mx-8 mt-4 sm:mt-6 p-3 sm:p-4 bg-error-container/40 border border-error/50 rounded-xl flex flex-wrap sm:flex-nowrap items-center justify-between shadow-2xl gap-3 animate-bounce-short">
               <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-error text-3xl animate-pulse">warning</span>
+                <span className="material-symbols-outlined text-error text-2xl sm:text-3xl animate-pulse">warning</span>
                 <div>
-                  <h4 className="font-label-caps text-xs text-error font-bold tracking-wider">SYSTEM ALERTS DETECTED ({alerts.length})</h4>
-                  <p className="text-sm text-on-error-container font-body-base font-semibold">{alerts[0].msg}</p>
+                  <h4 className="font-label-caps text-[10px] sm:text-xs text-error font-bold tracking-wider">SYSTEM ALERTS DETECTED ({alerts.length})</h4>
+                  <p className="text-xs sm:text-sm text-on-error-container font-body-base font-semibold">{alerts[0].msg}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -809,10 +809,10 @@ Return JSON format strictly:
           )}
 
           {/* Navigation Sub-Tabs */}
-          <div className="px-8 mt-6 flex border-b border-outline-variant/30 gap-8">
+          <div className="px-4 sm:px-8 mt-4 sm:mt-6 flex border-b border-outline-variant/30 gap-4 sm:gap-8 overflow-x-auto custom-scrollbar flex-nowrap whitespace-nowrap min-w-0 max-w-full">
             <button
               onClick={() => setActiveTab('overview')}
-              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer flex-shrink-0 ${
                 activeTab === 'overview'
                   ? 'text-primary border-primary'
                   : 'text-on-surface-variant hover:text-on-surface border-transparent'
@@ -824,7 +824,7 @@ Return JSON format strictly:
 
             <button
               onClick={() => setActiveTab('crack_detection')}
-              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer flex-shrink-0 ${
                 activeTab === 'crack_detection'
                   ? 'text-primary border-primary'
                   : 'text-on-surface-variant hover:text-on-surface border-transparent'
@@ -837,7 +837,7 @@ Return JSON format strictly:
 
             <button
               onClick={() => setActiveTab('trends')}
-              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer flex-shrink-0 ${
                 activeTab === 'trends'
                   ? 'text-primary border-primary'
                   : 'text-on-surface-variant hover:text-on-surface border-transparent'
@@ -849,7 +849,7 @@ Return JSON format strictly:
 
             <button
               onClick={() => setActiveTab('maintenance')}
-              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer flex-shrink-0 ${
                 activeTab === 'maintenance'
                   ? 'text-primary border-primary'
                   : 'text-on-surface-variant hover:text-on-surface border-transparent'
@@ -864,7 +864,7 @@ Return JSON format strictly:
           </div>
 
           {/* Main Dashboard Content */}
-          <div className="p-8 space-y-8 flex-1">
+          <div className="p-4 sm:p-6 md:p-8 space-y-6 sm:space-y-8 flex-1 max-w-full min-w-0">
             {/* TAB 1: OVERVIEW (Live Engine Parameters + AI Health) */}
             {activeTab === 'overview' && (
               <div className="space-y-8">

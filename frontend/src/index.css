@@ -105,7 +105,6 @@
   backdrop-filter: blur(12px);
   border: 1px solid rgba(145, 146, 131, 0.2);
   position: relative;
-  overflow: hidden;
 }
 .tactical-glass::before {
   content: "";
@@ -309,6 +308,10 @@ html, body {
   animation: slideInFromLeft 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.touch-scroll {
-  -webkit-overflow-scrolling: touch;
+.touch-scroll,
+.mobile-swipe-container {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-x pan-y !important;
+  max-width: 100%;
 }

@@ -42,12 +42,12 @@ export default function Sidebar({ className }) {
   return (
     <>
       {/* Mobile Top Navbar Bar with Menu Trigger Button (Visible only on < md screens) */}
-      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-surface-container-low/95 backdrop-blur-xl border-b border-outline-variant/30 text-primary w-full sticky top-0 z-40 shadow-lg no-print">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 bg-[#13140f]/95 backdrop-blur-xl border-b border-outline-variant/30 text-primary w-full h-14 shadow-lg no-print">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Open Mobile Menu"
-            className="p-2 rounded-md bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 active:scale-95 transition-all flex items-center justify-center"
+            className="p-2 rounded-md bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
           >
             <span className="material-symbols-outlined text-2xl">
               {mobileOpen ? 'close' : 'menu'}
@@ -72,7 +72,7 @@ export default function Sidebar({ className }) {
 
       {/* Mobile Slide-Out Drawer Overlay */}
       {mobileOpen && (
-        <div className="md:hidden fixed inset-0 z-[100] flex">
+        <div className="md:hidden fixed inset-0 top-14 z-[100] flex">
           {/* Backdrop blur overlay */}
           <div
             className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"

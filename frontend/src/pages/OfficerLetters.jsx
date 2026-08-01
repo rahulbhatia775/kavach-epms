@@ -105,7 +105,7 @@ export default function OfficerLetters() {
   const currentTank = tanks.find(t => t._id === selectedTankId)
 
   return (
-    <div className="flex h-screen w-full relative bg-background text-on-surface font-body-base overflow-hidden">
+    <div className="flex flex-col md:flex-row min-h-screen md:h-screen w-full relative bg-background text-on-surface font-body-base overflow-x-hidden md:overflow-hidden">
       <style>{`
         .tactical-glass { background: rgba(22, 23, 17, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(145, 146, 131, 0.25); }
         .tab-btn { transition: all 0.2s ease-in-out; }
@@ -156,7 +156,7 @@ export default function OfficerLetters() {
       {/* Sidebar Navigation */}
       <Sidebar className="no-print" />
 
-      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0">
+      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0 pt-14 md:pt-0">
         
         {/* Header bar */}
         <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 min-h-16 py-3 md:py-0 flex flex-wrap md:flex-nowrap items-center justify-between px-4 sm:px-6 md:px-8 gap-3 z-30 shadow-lg no-print">
@@ -184,22 +184,22 @@ export default function OfficerLetters() {
           <div className="w-full md:w-1/2 p-6 border-r border-outline-variant/20 overflow-y-auto space-y-6">
             
             {/* Tabs selector */}
-            <div className="flex border-b border-outline-variant/20 gap-6 text-sm">
+            <div className="flex border-b border-outline-variant/20 gap-4 sm:gap-6 text-sm overflow-x-auto custom-scrollbar flex-nowrap whitespace-nowrap min-w-0 max-w-full">
               <button
                 onClick={() => setActiveTab('leave')}
-                className={`tab-btn pb-3 text-xs tracking-wider uppercase ${activeTab === 'leave' ? 'active text-khaki' : 'text-on-surface-variant'}`}
+                className={`tab-btn pb-3 text-xs tracking-wider uppercase flex-shrink-0 ${activeTab === 'leave' ? 'active text-khaki' : 'text-on-surface-variant'}`}
               >
                 LEAVE APPROVAL
               </button>
               <button
                 onClick={() => setActiveTab('quotation')}
-                className={`tab-btn pb-3 text-xs tracking-wider uppercase ${activeTab === 'quotation' ? 'active text-khaki' : 'text-on-surface-variant'}`}
+                className={`tab-btn pb-3 text-xs tracking-wider uppercase flex-shrink-0 ${activeTab === 'quotation' ? 'active text-khaki' : 'text-on-surface-variant'}`}
               >
                 QUOTATION SANCTION
               </button>
               <button
                 onClick={() => setActiveTab('memo')}
-                className={`tab-btn pb-3 text-xs tracking-wider uppercase ${activeTab === 'memo' ? 'active text-khaki' : 'text-on-surface-variant'}`}
+                className={`tab-btn pb-3 text-xs tracking-wider uppercase flex-shrink-0 ${activeTab === 'memo' ? 'active text-khaki' : 'text-on-surface-variant'}`}
               >
                 OFFICIAL MEMORANDUM
               </button>
@@ -497,8 +497,8 @@ export default function OfficerLetters() {
           </div>
 
           {/* Right Panel: Simulated physical sheet preview */}
-          <div className="w-full md:w-1/2 p-6 bg-surface-container-low/20 overflow-y-auto flex justify-center items-start">
-            <div className="w-full max-w-[21cm] bg-white text-black p-12 shadow-2xl border border-outline/10 text-xs font-mono min-h-[29.7cm] flex flex-col justify-between">
+          <div className="w-full md:w-1/2 p-2 sm:p-6 bg-surface-container-low/20 overflow-x-auto overflow-y-auto flex justify-start sm:justify-center items-start custom-scrollbar max-w-full">
+            <div className="w-full min-w-[320px] max-w-[21cm] bg-white text-black p-4 sm:p-8 md:p-12 shadow-2xl border border-outline/10 text-xs font-mono min-h-[29.7cm] flex flex-col justify-between">
               
               {/* Official Letterhead Header */}
               <div>

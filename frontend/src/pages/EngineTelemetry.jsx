@@ -36,7 +36,7 @@ export default function EngineTelemetry() {
         {/* Sidebar */}
         <Sidebar />
         {/* Main Content */}
-        <main className="flex-1 flex flex-col overflow-y-auto min-w-0">
+        <main className="flex-1 flex flex-col overflow-y-auto min-w-0 pt-14 md:pt-0">
           <header className="flex flex-wrap md:flex-nowrap justify-between items-center w-full px-4 sm:px-6 md:px-8 min-h-16 py-3 md:py-0 bg-surface-container/60 backdrop-blur-xl sticky top-0 border-b border-outline-variant/30 shadow-lg shadow-primary/5 gap-3 z-30">
             <div className="flex flex-col">
               <h2 className="font-headline-md text-base sm:text-lg md:text-headline-md font-bold uppercase tracking-wider text-primary">505 ARMY BASE WORKSHOP</h2>

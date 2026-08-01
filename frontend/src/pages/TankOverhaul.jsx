@@ -194,7 +194,7 @@ export default function TankOverhaul() {
   const tankTests = selectedTank ? testing.filter(t => t.tankId === selectedTank._id || t.tankNumber === selectedTank.registrationNumber) : []
 
   return (
-    <div className="flex h-screen w-full relative bg-background text-on-surface font-body-base overflow-hidden">
+    <div className="flex flex-col md:flex-row min-h-screen md:h-screen w-full relative bg-background text-on-surface font-body-base overflow-x-hidden md:overflow-hidden">
       <style>{`
         .tactical-glass { background:rgba(32,32,27,0.6); backdrop-filter:blur(12px); border:1px solid rgba(145,146,131,0.2); }
         .neon-glow-green { box-shadow: 0 0 10px rgba(195,204,140,0.2); }
@@ -240,7 +240,7 @@ export default function TankOverhaul() {
       {/* Side Navigation */}
       <Sidebar className="no-print" />
 
-      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0">
+      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0 pt-14 md:pt-0">
         {/* Top App Bar */}
         <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 min-h-16 py-3 md:py-0 flex flex-wrap md:flex-nowrap items-center justify-between px-4 sm:px-6 md:px-8 gap-3 z-30 shadow-lg shadow-primary/5 no-print">
           <div className="flex items-center gap-3 sm:gap-6">
@@ -328,11 +328,15 @@ export default function TankOverhaul() {
             </div>
 
             {/* Dashboard Table */}
-            <div className="tactical-glass rounded border border-outline-variant/20 overflow-hidden">
+            <div className="md:hidden flex items-center gap-2 text-[11px] text-primary/90 font-label-caps bg-primary/10 border border-primary/30 p-2 rounded">
+              <span className="material-symbols-outlined text-sm animate-pulse">swipe</span>
+              <span>SWIPE HORIZONTALLY TO VIEW ALL TANK RECORDS &rarr;</span>
+            </div>
+            <div className="tactical-glass rounded border border-outline-variant/20 overflow-x-auto touch-scroll mobile-swipe-container custom-scrollbar w-full">
               {loading ? (
                 <div className="p-8 text-center text-primary animate-pulse">Retreiving Secure Database Records...</div>
               ) : (
-                <table className="w-full text-left text-xs border-collapse">
+                <table className="w-full min-w-[900px] text-left text-xs border-collapse">
                   <thead>
                     <tr className="bg-surface-container-high/80 border-b border-outline-variant/30 text-on-surface-variant font-label-caps text-[10px]">
                       <th className="p-4 cursor-pointer hover:text-primary" onClick={() => handleSort('tankId')}>Tank ID ↕</th>

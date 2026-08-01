@@ -979,7 +979,7 @@ export default function Dashboard() {
     <div className="flex flex-col md:flex-row h-screen bg-background text-on-background overflow-hidden font-body w-full">
       <Sidebar />
 
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-surface-container-low via-background to-background w-full">
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-surface-container-low via-background to-background w-full pt-14 md:pt-0">
 
         {/* Top Operational Status Header */}
         <header className="min-h-16 py-3 md:py-0 border-b border-outline-variant/30 px-4 sm:px-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-3 bg-surface-container-lowest/80 backdrop-blur-md z-10">

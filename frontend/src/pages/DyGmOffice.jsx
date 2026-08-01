@@ -259,7 +259,7 @@ export default function DyGmOffice() {
       {/* Sidebar navigation */}
       <Sidebar className="no-print" />
 
-      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0">
+      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0 pt-14 md:pt-0">
         {/* Header bar */}
         <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 min-h-16 py-3 md:py-0 flex flex-wrap md:flex-nowrap items-center justify-between px-4 sm:px-6 md:px-8 gap-3 z-30 shadow-lg no-print">
           <div className="flex flex-wrap items-center gap-3 sm:gap-6">
@@ -435,8 +435,8 @@ export default function DyGmOffice() {
                 </span>
               </div>
               {(!collapsed.manpower || isPrinting) && (
-                <div className="p-4 overflow-x-auto">
-                  <table className="w-full text-left text-xs border-collapse">
+                <div className="p-4 overflow-x-auto touch-scroll mobile-swipe-container custom-scrollbar">
+                  <table className="w-full min-w-[600px] text-left text-xs border-collapse">
                     <thead>
                       <tr className="border-b border-outline-variant/25 text-on-surface-variant font-label-caps text-[10px] font-mono">
                         <th className="p-2.5">Category</th>

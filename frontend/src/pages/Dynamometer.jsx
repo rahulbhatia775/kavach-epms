@@ -115,7 +115,7 @@ export default function Dynamometer() {
       {/* Side Navigation */}
       <Sidebar />
 
-      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0">
+      <div className="flex-1 flex flex-col h-full overflow-y-auto bg-surface-dim min-w-0 pt-14 md:pt-0">
         {/* Top App Bar */}
         <header className="bg-surface-container/60 backdrop-blur-xl border-b border-outline-variant/30 min-h-16 py-3 md:py-0 flex flex-wrap md:flex-nowrap items-center justify-between px-4 sm:px-6 md:px-8 gap-3 z-30 shadow-lg shadow-primary/5">
           <div className="flex items-center gap-3 sm:gap-6">
