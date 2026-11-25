@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
+import ThemeToggle from '../components/ThemeToggle'
 
 export default function Enlistment() {
   const canvasRef = useRef(null)
@@ -72,6 +73,7 @@ export default function Enlistment() {
             <span className="material-symbols-outlined text-primary text-sm sm:text-base">security</span>
             <span className="font-data-numeric text-[10px] sm:text-data-numeric text-secondary">ENCRYPTED_LINK: ACTIVE</span>
           </div>
+          <ThemeToggle variant="compact" />
         </div>
       </header>
       <main className="flex-1 flex flex-col lg:flex-row p-4 md:p-8 gap-8 max-w-[1440px] mx-auto w-full relative z-10">

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import Sidebar from '../components/Sidebar'
 import GeminiKeyModal from '../components/GeminiKeyModal'
 
@@ -8,6 +9,7 @@ const SAMPLE_DEFECT_IMAGES = [
     id: 'crack_cylinder_head',
     title: 'Cylinder Head Crack',
     url: '/assets/defects/crack_cylinder_head.png',
+    fallbackUrl: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="100%" height="100%" fill="%231a1c17"/><path d="M50 80 h500 v240 h-500 z" fill="%232a2c24" stroke="%23919283" stroke-width="2"/><circle cx="200" cy="200" r="70" fill="%231a1c17" stroke="%23c3cc8c" stroke-width="3"/><circle cx="400" cy="200" r="70" fill="%231a1c17" stroke="%23c3cc8c" stroke-width="3"/><path d="M260 200 Q280 185 300 205 T340 195" fill="none" stroke="%23ff5252" stroke-width="4" stroke-linecap="round"/><rect x="250" y="170" width="100" height="50" fill="none" stroke="%23ff5252" stroke-width="1.5" stroke-dasharray="4"/><text x="300" y="160" fill="%23ff5252" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">CRACK: 14.2mm</text><text x="300" y="360" fill="%23c3cc8c" font-family="monospace" font-size="12" text-anchor="middle">CYLINDER HEAD VALVE BRIDGE SCAN</text></svg>`,
     type: 'Micro-fracture',
     severity: 'High',
     description: 'Thermal stress hairline crack along valve bridge.',
@@ -17,6 +19,7 @@ const SAMPLE_DEFECT_IMAGES = [
     id: 'turbine_blade_erosion',
     title: 'Turbine Blade Erosion',
     url: '/assets/defects/turbine_blade_erosion.png',
+    fallbackUrl: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="100%" height="100%" fill="%231a1c17"/><path d="M150 320 C180 200, 250 100, 420 80 C360 180, 320 260, 300 320 Z" fill="%232a2c24" stroke="%23919283" stroke-width="2"/><path d="M300 120 Q330 140 340 180 T320 220" fill="none" stroke="%23d6c692" stroke-width="6" stroke-linecap="round" stroke-dasharray="3,3"/><rect x="290" y="110" width="70" height="120" fill="none" stroke="%23d6c692" stroke-width="1.5" stroke-dasharray="4"/><text x="375" y="165" fill="%23d6c692" font-family="monospace" font-size="12" font-weight="bold">EROSION: 0.8mm</text><text x="300" y="365" fill="%23c3cc8c" font-family="monospace" font-size="12" text-anchor="middle">TURBINE BLADE LEADING EDGE</text></svg>`,
     type: 'Surface Erosion',
     severity: 'Medium',
     description: 'High-temperature gas erosion on leading edge.',
@@ -26,6 +29,7 @@ const SAMPLE_DEFECT_IMAGES = [
     id: 'piston_ring_wear',
     title: 'Piston Crown Pitting',
     url: '/assets/defects/piston_ring_wear.png',
+    fallbackUrl: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="100%" height="100%" fill="%231a1c17"/><ellipse cx="300" cy="200" rx="180" ry="110" fill="%232a2c24" stroke="%23919283" stroke-width="2"/><circle cx="270" cy="190" r="8" fill="%23ff5252"/><circle cx="285" cy="210" r="12" fill="%23ff5252"/><circle cx="310" cy="185" r="10" fill="%23ff5252"/><circle cx="325" cy="205" r="7" fill="%23ff5252"/><rect x="245" y="160" width="105" height="75" fill="none" stroke="%23ff5252" stroke-width="1.5" stroke-dasharray="4"/><text x="297" y="150" fill="%23ff5252" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">CRITICAL PITTING</text><text x="300" y="360" fill="%23c3cc8c" font-family="monospace" font-size="12" text-anchor="middle">PISTON CROWN THERMAL CAVITATION</text></svg>`,
     type: 'Thermal Stress',
     severity: 'Critical',
     description: 'Severe cavitation pitting & carbon deposit crusting.',
@@ -35,6 +39,7 @@ const SAMPLE_DEFECT_IMAGES = [
     id: 'pristine_block',
     title: 'Pristine Engine Block',
     url: '/assets/defects/pristine_block.png',
+    fallbackUrl: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="100%" height="100%" fill="%231a1c17"/><rect x="120" y="100" width="360" height="200" rx="10" fill="%232a2c24" stroke="%23c3cc8c" stroke-width="2"/><circle cx="210" cy="200" r="50" fill="%231a1c17" stroke="%23919283" stroke-width="2"/><circle cx="390" cy="200" r="50" fill="%231a1c17" stroke="%23919283" stroke-width="2"/><text x="300" y="205" fill="%2300ff41" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">NOMINAL - 0 DEFECTS</text><text x="300" y="350" fill="%23c3cc8c" font-family="monospace" font-size="12" text-anchor="middle">ENGINE BLOCK SURFACE: CLEAR</text></svg>`,
     type: 'Nominal',
     severity: 'Low',
     description: 'Surface smooth, no detectable micro-fractures.',
@@ -110,9 +115,24 @@ function generateDynamicImageAnalysis(imageBase64) {
   }
 }
 
-export default function PredictiveAI() {
+export default function PredictiveAI({ initialTab }) {
   const user = JSON.parse(localStorage.getItem('kavachUser')) || { fullName: 'OPERATOR', role: 'User' }
   const isAdmin = user.role === 'Admin'
+
+  const location = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const determineInitialTab = () => {
+    if (initialTab) return initialTab
+    const tabParam = searchParams.get('tab')
+    if (tabParam && ['overview', 'crack_detection', 'trends', 'maintenance'].includes(tabParam)) {
+      return tabParam
+    }
+    if (location.pathname.includes('crack')) {
+      return 'crack_detection'
+    }
+    return 'overview'
+  }
 
   // Modal State
   const [isKeyModalOpen, setIsKeyModalOpen] = useState(false)
@@ -190,7 +210,21 @@ export default function PredictiveAI() {
 
   // Active Alerts state
   const [alerts, setAlerts] = useState([])
-  const [activeTab, setActiveTab] = useState('overview') // 'overview', 'crack_detection', 'trends', 'maintenance'
+  const [activeTab, setActiveTab] = useState(determineInitialTab) // 'overview', 'crack_detection', 'trends', 'maintenance'
+
+  useEffect(() => {
+    const tabParam = searchParams.get('tab')
+    if (tabParam && tabParam !== activeTab && ['overview', 'crack_detection', 'trends', 'maintenance'].includes(tabParam)) {
+      setActiveTab(tabParam)
+    } else if (location.pathname.includes('crack') && activeTab !== 'crack_detection') {
+      setActiveTab('crack_detection')
+    }
+  }, [location.pathname, searchParams])
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab)
+    setSearchParams({ tab })
+  }
 
   // Fault History
   const [faultHistory, setFaultHistory] = useState([
@@ -784,6 +818,22 @@ Return JSON format strictly:
                 </span>
                 <span>{isAnalyzing ? 'ANALYZING...' : 'RUN AI DIAGNOSTIC'}</span>
               </button>
+
+              {/* Direct Visual Crack Detection Toggle in Header */}
+              <button
+                onClick={() => handleTabChange(activeTab === 'crack_detection' ? 'overview' : 'crack_detection')}
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded text-xs font-label-caps font-bold transition-all border cursor-pointer ${
+                  activeTab === 'crack_detection'
+                    ? 'bg-secondary/20 text-secondary border-secondary/50 shadow-md'
+                    : 'bg-primary/10 text-primary border-primary/30 hover:bg-primary/20'
+                }`}
+                title="Toggle between Live Telemetry and Visual Crack Detection"
+              >
+                <span className="material-symbols-outlined text-sm">
+                  {activeTab === 'crack_detection' ? 'monitoring' : 'document_scanner'}
+                </span>
+                <span>{activeTab === 'crack_detection' ? 'VIEW TELEMETRY' : 'CRACK DETECTION'}</span>
+              </button>
             </div>
           </header>
 
@@ -809,58 +859,64 @@ Return JSON format strictly:
           )}
 
           {/* Navigation Sub-Tabs */}
-          <div className="px-4 sm:px-8 mt-4 sm:mt-6 flex border-b border-outline-variant/30 gap-4 sm:gap-8 overflow-x-auto custom-scrollbar flex-nowrap whitespace-nowrap min-w-0 max-w-full">
-            <button
-              onClick={() => setActiveTab('overview')}
-              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer flex-shrink-0 ${
-                activeTab === 'overview'
-                  ? 'text-primary border-primary'
-                  : 'text-on-surface-variant hover:text-on-surface border-transparent'
-              }`}
-            >
-              <span className="material-symbols-outlined text-sm">monitoring</span>
-              <span>LIVE TELEMETRY & AI DIAGNOSTICS</span>
-            </button>
+          <div className="px-4 sm:px-8 mt-4 sm:mt-6">
+            <div className="p-1.5 bg-surface-container-low/90 backdrop-blur-md rounded-xl border border-outline-variant/30 flex items-center gap-2 overflow-x-auto custom-scrollbar flex-nowrap min-w-0 shadow-sm">
+              <button
+                onClick={() => handleTabChange('overview')}
+                className={`px-4 py-2.5 text-xs font-label-caps font-bold rounded-lg transition-all flex items-center gap-2 cursor-pointer flex-shrink-0 ${
+                  activeTab === 'overview'
+                    ? 'bg-primary text-on-primary shadow-md shadow-primary/25'
+                    : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                }`}
+              >
+                <span className="material-symbols-outlined text-base">monitoring</span>
+                <span>LIVE TELEMETRY &amp; AI DIAGNOSTICS</span>
+              </button>
 
-            <button
-              onClick={() => setActiveTab('crack_detection')}
-              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer flex-shrink-0 ${
-                activeTab === 'crack_detection'
-                  ? 'text-primary border-primary'
-                  : 'text-on-surface-variant hover:text-on-surface border-transparent'
-              }`}
-            >
-              <span className="material-symbols-outlined text-sm">document_scanner</span>
-              <span>VISUAL CRACK DETECTION</span>
-              <span className="px-1.5 py-0.2 bg-primary/20 text-primary text-[9px] rounded font-mono">VISION</span>
-            </button>
+              <button
+                onClick={() => handleTabChange('crack_detection')}
+                className={`px-4 py-2.5 text-xs font-label-caps font-bold rounded-lg transition-all flex items-center gap-2 cursor-pointer flex-shrink-0 ${
+                  activeTab === 'crack_detection'
+                    ? 'bg-primary text-on-primary shadow-md shadow-primary/25 ring-2 ring-primary/40'
+                    : 'text-on-surface hover:text-primary hover:bg-surface-container border border-primary/30 bg-primary/5'
+                }`}
+              >
+                <span className="material-symbols-outlined text-base">document_scanner</span>
+                <span>VISUAL CRACK DETECTION</span>
+                <span className={`px-1.5 py-0.5 text-[9px] rounded font-mono font-bold ${
+                  activeTab === 'crack_detection' ? 'bg-black/30 text-white' : 'bg-primary/20 text-primary'
+                }`}>
+                  AI VISION
+                </span>
+              </button>
 
-            <button
-              onClick={() => setActiveTab('trends')}
-              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer flex-shrink-0 ${
-                activeTab === 'trends'
-                  ? 'text-primary border-primary'
-                  : 'text-on-surface-variant hover:text-on-surface border-transparent'
-              }`}
-            >
-              <span className="material-symbols-outlined text-sm">show_chart</span>
-              <span>TRENDS & FAULT HISTORY</span>
-            </button>
+              <button
+                onClick={() => handleTabChange('trends')}
+                className={`px-4 py-2.5 text-xs font-label-caps font-bold rounded-lg transition-all flex items-center gap-2 cursor-pointer flex-shrink-0 ${
+                  activeTab === 'trends'
+                    ? 'bg-primary text-on-primary shadow-md shadow-primary/25'
+                    : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                }`}
+              >
+                <span className="material-symbols-outlined text-base">show_chart</span>
+                <span>TRENDS &amp; FAULT HISTORY</span>
+              </button>
 
-            <button
-              onClick={() => setActiveTab('maintenance')}
-              className={`pb-3 text-xs font-label-caps font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer flex-shrink-0 ${
-                activeTab === 'maintenance'
-                  ? 'text-primary border-primary'
-                  : 'text-on-surface-variant hover:text-on-surface border-transparent'
-              }`}
-            >
-              <span className="material-symbols-outlined text-sm">build_circle</span>
-              <span>MAINTENANCE & WORK ORDERS</span>
-              {maintenanceHistory.some(m => m.status.includes('Pending')) && (
-                <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-              )}
-            </button>
+              <button
+                onClick={() => handleTabChange('maintenance')}
+                className={`px-4 py-2.5 text-xs font-label-caps font-bold rounded-lg transition-all flex items-center gap-2 cursor-pointer flex-shrink-0 ${
+                  activeTab === 'maintenance'
+                    ? 'bg-primary text-on-primary shadow-md shadow-primary/25'
+                    : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                }`}
+              >
+                <span className="material-symbols-outlined text-base">build_circle</span>
+                <span>MAINTENANCE &amp; WORK ORDERS</span>
+                {maintenanceHistory.some(m => m.status.includes('Pending')) && (
+                  <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                )}
+              </button>
+            </div>
           </div>
 
           {/* Main Dashboard Content */}
@@ -868,6 +924,30 @@ Return JSON format strictly:
             {/* TAB 1: OVERVIEW (Live Engine Parameters + AI Health) */}
             {activeTab === 'overview' && (
               <div className="space-y-8">
+                {/* Visual Crack Detection Quick-Access Banner Card in Overview */}
+                <div className="glass-panel p-5 rounded-xl border border-primary/30 flex flex-wrap md:flex-nowrap items-center justify-between gap-4 bg-surface-container-low/70">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/30 text-primary flex items-center justify-center flex-shrink-0">
+                      <span className="material-symbols-outlined text-2xl">document_scanner</span>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-headline-md text-sm font-bold text-on-surface">AI VISUAL ENGINE CRACK &amp; DEFECT DETECTION</h3>
+                        <span className="px-2 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-mono font-bold">READY</span>
+                      </div>
+                      <p className="text-xs text-on-surface-variant mt-0.5">
+                        High-resolution multi-modal vision scanner for micro-cracks, valve bridge thermal fatigue, and component surface cavitation.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleTabChange('crack_detection')}
+                    className="px-4 py-2 bg-primary hover:bg-primary-fixed text-on-primary text-xs font-label-caps font-bold rounded flex items-center gap-2 flex-shrink-0 cursor-pointer shadow-md transition-all active:scale-95"
+                  >
+                    <span>OPEN VISUAL CRACK DETECTION</span>
+                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                  </button>
+                </div>
                 {/* Tank Selector & Preset Controls Bar */}
                 <div className="glass-panel p-4 rounded-xl flex flex-wrap justify-between items-center gap-4">
                   <div className="flex items-center gap-3">
@@ -1642,7 +1722,16 @@ Return JSON format strictly:
                             selectedImage === sample.url ? 'border-2 border-primary shadow-lg shadow-primary/10' : 'border-outline-variant/30 hover:border-primary/60'
                           }`}
                         >
-                          <img src={sample.url} alt={sample.title} className="w-full h-24 object-cover rounded mb-2 group-hover:scale-105 transition-transform" />
+                          <img
+                            src={sample.url}
+                            alt={sample.title}
+                            onError={(e) => {
+                              if (sample.fallbackUrl && e.currentTarget.src !== sample.fallbackUrl) {
+                                e.currentTarget.src = sample.fallbackUrl
+                              }
+                            }}
+                            className="w-full h-24 object-cover rounded mb-2 group-hover:scale-105 transition-transform"
+                          />
                           <div className="text-xs font-label-caps font-bold text-on-surface truncate">{sample.title}</div>
                           <div className="flex justify-between items-center mt-1">
                             <span className={`text-[9px] font-label-caps font-bold px-1.5 py-0.5 rounded ${
@@ -1671,7 +1760,17 @@ Return JSON format strictly:
                   >
                     {selectedImage ? (
                       <div className="relative max-w-full rounded border border-outline-variant/40 overflow-hidden shadow-2xl group">
-                        <img src={selectedImage} alt="Uploaded engine component" className="max-h-96 w-auto object-contain rounded" />
+                        <img
+                          src={selectedImage}
+                          alt="Uploaded engine component"
+                          onError={(e) => {
+                            const currentSample = SAMPLE_DEFECT_IMAGES.find(s => s.url === selectedImage)
+                            if (currentSample?.fallbackUrl && e.currentTarget.src !== currentSample.fallbackUrl) {
+                              e.currentTarget.src = currentSample.fallbackUrl
+                            }
+                          }}
+                          className="max-h-96 w-auto object-contain rounded"
+                        />
                         
                         {/* Target Grid Line Effect */}
                         <div className="absolute inset-0 pointer-events-none opacity-20 curve-grid"></div>

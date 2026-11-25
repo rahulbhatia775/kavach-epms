@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import ThemeToggle from "../components/ThemeToggle"
 
 export default function Kavach() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -8,10 +9,11 @@ export default function Kavach() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-on-background" style={{ fontFamily: "'Inter', sans-serif", overflowX: 'hidden' }}>
       <style>{`
-        :root { --glass-bg: rgba(75,83,32,0.15); --glass-border: rgba(145,146,131,0.3); }
+        :root { --glass-bg: rgba(75,83,32,0.08); --glass-border: rgba(120,124,111,0.25); }
+        .dark { --glass-bg: rgba(75,83,32,0.15); --glass-border: rgba(145,146,131,0.3); }
         .tactical-glass { background:var(--glass-bg); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid var(--glass-border); box-shadow:inset 0 1px 0 rgba(255,255,255,0.05); }
         .status-led { width:8px; height:8px; border-radius:50%; box-shadow:0 0 8px currentColor; }
-        .kavach-scanline { width:100%; height:100px; z-index:5; background:linear-gradient(0deg,rgba(0,0,0,0) 0%,rgba(195,204,140,0.05) 50%,rgba(0,0,0,0) 100%); opacity:0.1; position:absolute; bottom:100%; animation:kavachScan 8s linear infinite; }
+        .kavach-scanline { width:100%; height:100px; z-index:5; background:linear-gradient(0deg,rgba(0,0,0,0) 0%,var(--scanline-color) 50%,rgba(0,0,0,0) 100%); opacity:0.1; position:absolute; bottom:100%; animation:kavachScan 8s linear infinite; }
         @keyframes kavachScan { 0%{bottom:100%} 100%{bottom:-100px} }
         .hud-border { clip-path:polygon(0 0,100% 0,100% 100%,20px 100%,0 calc(100% - 20px)); }
         .glitch-hover:hover { animation:glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite; }
@@ -29,7 +31,7 @@ export default function Kavach() {
             >
               <span className="material-symbols-outlined text-2xl">{mobileMenuOpen ? 'close' : 'menu'}</span>
             </button>
-            <img alt="KAVACH Shield Logo" className="h-8 sm:h-10 w-8 sm:w-10 object-contain" src="/shield-logo.png" />
+            <img alt="KAVACH Shield Logo" className="h-8 sm:h-10 w-8 sm:w-10 object-contain tactical-logo" src="/shield-logo.png" />
             <span className="font-display-lg text-2xl sm:text-display-lg font-black tracking-tighter text-primary uppercase">KAVACH</span>
           </div>
 
@@ -41,6 +43,7 @@ export default function Kavach() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-4">
+            <ThemeToggle variant="compact" />
             <button onClick={() => navigate("/enlistment")} className="hidden sm:inline-block px-4 sm:px-6 py-1.5 sm:py-2 border border-secondary text-secondary font-medium hover:bg-secondary/10 transition-all rounded text-xs sm:text-body-base">Registration</button>
             <button onClick={() => navigate("/login")} className="px-4 sm:px-6 py-1.5 sm:py-2 bg-primary text-on-primary font-bold hover:brightness-110 transition-all rounded text-xs sm:text-body-base shadow-[0_0_15px_rgba(195,204,140,0.3)]">Login</button>
           </div>
@@ -48,7 +51,8 @@ export default function Kavach() {
 
         {/* Mobile Menu Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#13140f]/95 border-b border-outline-variant/30 px-6 py-4 flex flex-col gap-4 animate-in slide-in-from-top duration-200">
+          <div className="md:hidden bg-surface-container-low/95 backdrop-blur-xl border-b border-outline-variant/30 px-6 py-4 flex flex-col gap-4 animate-in slide-in-from-top duration-200">
+            <ThemeToggle variant="full" />
             <a className="text-on-surface-variant font-medium hover:text-primary transition-colors text-sm py-1 cursor-pointer flex items-center gap-2" onClick={() => { setMobileMenuOpen(false); navigate('/telemetry') }}>
               <span className="material-symbols-outlined text-primary text-sm">biotech</span> Telemetry &amp; Testing
             </a>
@@ -251,7 +255,7 @@ export default function Kavach() {
         <div className="flex flex-col md:flex-row justify-between items-center w-full py-8 px-margin-desktop max-w-container-max mx-auto">
           <div className="flex flex-col md:items-start items-center gap-2 mb-6 md:mb-0">
             <span className="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
-              <img alt="Footer Logo" className="h-6 w-6 grayscale opacity-50" src="/footer-logo.png" />
+              <img alt="Footer Logo" className="h-6 w-6 object-contain grayscale opacity-60 dark:opacity-85 dark:brightness-125 hover:opacity-100 transition-opacity" src="/footer-logo.png" />
               KAVACH SYSTEMS
             </span>
             <span className="font-label-caps text-label-caps text-secondary">© 2024 ARMOURED CORPS COMMAND. CLASSIFIED INFORMATION.</span>

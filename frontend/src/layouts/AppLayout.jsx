@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import ThemeToggle from '../components/ThemeToggle'
 
 const navLinks = [
   { to: '/', icon: 'grid_view', label: 'Fleet Overview' },
@@ -14,8 +15,11 @@ export function Sidebar() {
   return (
     <aside className="flex flex-col h-full w-64 bg-surface-container-low/80 backdrop-blur-xl border-r border-outline-variant/30 z-50">
       <div className="p-6 flex flex-col gap-1 border-b border-outline-variant/20">
-        <div className="font-headline-md text-headline-md text-primary font-black tracking-tighter">TANK ARJUN-MK1A</div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <img src="/shield-logo.png" alt="EPMS Shield" className="h-8 w-8 object-contain tactical-logo" />
+          <div className="font-headline-md text-base font-black tracking-tighter text-primary">TANK ARJUN-MK1A</div>
+        </div>
+        <div className="flex items-center gap-2 mt-1">
           <span className="led-indicator bg-[#00ff41] text-[#00ff41]"></span>
           <span className="font-label-caps text-label-caps text-on-surface-variant">OP_STATUS: ACTIVE</span>
         </div>
@@ -70,7 +74,10 @@ export default function AppLayout({ children, title, subtitle, topRight }) {
             <h2 className="font-headline-md text-headline-md font-bold uppercase tracking-wider text-primary">{title}</h2>
             {subtitle && <span className="font-label-caps text-[10px] text-on-surface-variant">{subtitle}</span>}
           </div>
-          {topRight}
+          <div className="flex items-center gap-4">
+            <ThemeToggle variant="compact" />
+            {topRight}
+          </div>
         </header>
         <main className="flex-1 overflow-y-auto">
           {children}

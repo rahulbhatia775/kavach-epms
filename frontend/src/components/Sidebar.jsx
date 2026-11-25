@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import ThemeToggle from './ThemeToggle'
 
 const navLinks = [
   { to: '/dashboard', icon: 'space_dashboard', label: 'Command Dashboard' },
   { to: '/predictive-ai', icon: 'psychology', label: 'Predictive AI' },
+  { to: '/visual-crack-detection', icon: 'document_scanner', label: 'Crack Detection' },
   { to: '/tank-overhaul', icon: 'grid_view', label: 'Fleet Overview' },
   { to: '/dygm-office', icon: 'dashboard', label: 'Dy GM ERG Office' },
   { to: '/frontline', icon: 'engineering', label: 'Workforce' },
@@ -42,7 +44,7 @@ export default function Sidebar({ className }) {
   return (
     <>
       {/* Mobile Top Navbar Bar with Menu Trigger Button (Visible only on < md screens) */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 bg-[#13140f]/95 backdrop-blur-xl border-b border-outline-variant/30 text-primary w-full h-14 shadow-lg no-print">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 bg-surface-container-low/95 backdrop-blur-xl border-b border-outline-variant/30 text-primary w-full h-14 shadow-lg no-print">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -53,16 +55,21 @@ export default function Sidebar({ className }) {
               {mobileOpen ? 'close' : 'menu'}
             </span>
           </button>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-sm text-primary">precision_manufacturing</span>
-              <span className="font-headline-md text-sm font-black tracking-tight text-primary">EPMS Portal</span>
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/shield-logo.png"
+              alt="EPMS Crest"
+              className="h-8 w-8 object-contain tactical-logo"
+            />
+            <div className="flex flex-col">
+              <span className="font-headline-md text-sm font-black tracking-tight text-primary leading-tight">EPMS Portal</span>
+              <span className="text-[9px] font-label-caps text-on-surface-variant tracking-wider">505 Army Base Workshop</span>
             </div>
-            <span className="text-[9px] font-label-caps text-on-surface-variant tracking-wider">505 Army Base Workshop</span>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle variant="compact" />
           <span className="text-[10px] font-label-caps bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded uppercase font-bold flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 bg-[#00ff41] rounded-full animate-pulse"></span>
             {user.role}
@@ -80,16 +87,20 @@ export default function Sidebar({ className }) {
           ></div>
 
           {/* Drawer container */}
-          <div className="relative w-4/5 max-w-xs bg-[#13140f] border-r border-outline-variant/30 h-full flex flex-col shadow-2xl z-10 overflow-y-auto animate-in slide-in-from-left duration-300">
+          <div className="relative w-4/5 max-w-xs bg-surface-container-low border-r border-outline-variant/30 h-full flex flex-col shadow-2xl z-10 overflow-y-auto animate-in slide-in-from-left duration-300">
             <div className="p-5 border-b border-outline-variant/20 flex items-center justify-between bg-surface-container-low/60">
-              <div>
-                <div className="flex items-center gap-2 text-primary">
-                  <span className="material-symbols-outlined text-lg">precision_manufacturing</span>
-                  <span className="font-headline-md text-base font-black tracking-tight">EPMS Portal</span>
+              <div className="flex items-center gap-3">
+                <img
+                  src="/shield-logo.png"
+                  alt="EPMS Crest"
+                  className="h-9 w-9 object-contain tactical-logo"
+                />
+                <div>
+                  <div className="font-headline-md text-base font-black tracking-tight text-primary leading-tight">EPMS Portal</div>
+                  <span className="text-[10px] font-label-caps text-primary flex items-center gap-1 mt-1">
+                    <span className="w-1.5 h-1.5 bg-[#00ff41] rounded-full animate-pulse"></span> OP_STATUS: ACTIVE
+                  </span>
                 </div>
-                <span className="text-[10px] font-label-caps text-primary flex items-center gap-1 mt-1">
-                  <span className="w-1.5 h-1.5 bg-[#00ff41] rounded-full animate-pulse"></span> OP_STATUS: ACTIVE
-                </span>
               </div>
               <button
                 onClick={() => setMobileOpen(false)}
@@ -111,7 +122,11 @@ export default function Sidebar({ className }) {
             <nav className="flex-1 py-3 overflow-y-auto">
               <ul className="space-y-1">
                 {navLinks.map((link) => {
-                  const isActive = location.pathname === link.to
+                  const isCrackLink = link.to.includes('crack')
+                  const isCrackActive = location.pathname.includes('crack') || (location.pathname === '/predictive-ai' && location.search.includes('crack'))
+                  const isActive = isCrackLink
+                    ? isCrackActive
+                    : (location.pathname === link.to && (!location.search.includes('crack') || link.to !== '/predictive-ai'))
                   return (
                     <li key={link.to}>
                       <Link
@@ -144,7 +159,8 @@ export default function Sidebar({ className }) {
               </ul>
             </nav>
 
-            <div className="p-4 border-t border-outline-variant/20 bg-surface-container-low/40">
+            <div className="p-4 border-t border-outline-variant/20 bg-surface-container-low/40 space-y-3">
+              <ThemeToggle variant="full" />
               <button
                 onClick={handleLogout}
                 className="w-full py-2.5 bg-error/20 border border-error/40 hover:bg-error/30 text-error font-label-caps text-xs tracking-widest rounded transition-all flex items-center justify-center gap-2 font-bold"
@@ -158,13 +174,20 @@ export default function Sidebar({ className }) {
       )}
 
       {/* Desktop Sidebar (Visible on md and larger screens) */}
-      <aside className={`hidden md:flex flex-col h-full w-64 bg-surface-container-low/80 backdrop-blur-xl border-r border-outline-variant/30 shadow-2xl shadow-black/40 z-50 flex-shrink-0 ${className || ''}`}>
+      <aside className={`hidden md:flex flex-col h-full w-64 bg-surface-container-low/80 backdrop-blur-xl border-r border-outline-variant/30 shadow-2xl shadow-black/20 z-50 flex-shrink-0 ${className || ''}`}>
         <div className="p-6 border-b border-outline-variant/20">
-          <div className="flex items-center gap-3 mb-2">
-            <span className="material-symbols-outlined text-primary">precision_manufacturing</span>
-            <h1 className="font-headline-md text-headline-md text-primary font-black tracking-tighter">EPMS Portal</h1>
+          <div className="flex items-center gap-3 mb-2.5">
+            <img
+              src="/shield-logo.png"
+              alt="EPMS Portal Crest"
+              className="h-10 w-10 object-contain tactical-logo"
+            />
+            <div>
+              <h1 className="font-headline-md text-lg font-black tracking-tighter text-primary leading-tight">EPMS Portal</h1>
+              <span className="text-[10px] font-label-caps text-on-surface-variant tracking-wider uppercase block">505 ABW</span>
+            </div>
           </div>
-          <span className="font-headline-md text-primary font-black uppercase text-sm tracking-widest">505 Army Base Workshop</span>
+          <span className="font-headline-md text-primary font-black uppercase text-xs tracking-widest block mb-1">505 Army Base Workshop</span>
           <span className="text-[10px] font-label-caps text-primary flex items-center gap-1 mt-1">
             <span className="w-1.5 h-1.5 bg-[#00ff41] rounded-full animate-pulse"></span> OP_STATUS: ACTIVE
           </span>
@@ -176,7 +199,11 @@ export default function Sidebar({ className }) {
         <nav className="flex-1 py-4 overflow-y-auto">
           <ul className="space-y-1">
             {navLinks.map((link) => {
-              const isActive = location.pathname === link.to
+              const isCrackLink = link.to.includes('crack')
+              const isCrackActive = location.pathname.includes('crack') || (location.pathname === '/predictive-ai' && location.search.includes('crack'))
+              const isActive = isCrackLink
+                ? isCrackActive
+                : (location.pathname === link.to && (!location.search.includes('crack') || link.to !== '/predictive-ai'))
               return (
                 <li key={link.to}>
                   <Link
@@ -206,7 +233,8 @@ export default function Sidebar({ className }) {
             )}
           </ul>
         </nav>
-        <div className="p-6 space-y-4 border-t border-outline-variant/20">
+        <div className="p-5 space-y-3 border-t border-outline-variant/20">
+          <ThemeToggle variant="full" />
           <div className="text-[11px] text-on-surface-variant truncate">
             User: <span className="font-bold text-primary">{user.fullName}</span>
           </div>

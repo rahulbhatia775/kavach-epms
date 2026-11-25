@@ -1,13 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import ThemeToggle from '../components/ThemeToggle'
 
 export default function Login() {
   const formRef = useRef(null)
 
   useEffect(() => {
     const inputs = document.querySelectorAll('input')
-    const handleFocus = () => document.documentElement.style.setProperty('--neon-glow', 'rgba(195, 204, 140, 0.6)')
-    const handleBlur = () => document.documentElement.style.setProperty('--neon-glow', 'rgba(195, 204, 140, 0.3)')
+    const handleFocus = () => {
+      const isDark = document.documentElement.classList.contains('dark')
+      document.documentElement.style.setProperty('--neon-glow', isDark ? 'rgba(195, 204, 140, 0.6)' : 'rgba(75, 85, 31, 0.5)')
+    }
+    const handleBlur = () => {
+      document.documentElement.style.removeProperty('--neon-glow')
+    }
     inputs.forEach(input => {
       input.addEventListener('focus', handleFocus)
       input.addEventListener('blur', handleBlur)
@@ -63,9 +69,12 @@ export default function Login() {
   }
 
   return (
-    <div className="bg-background text-on-background min-h-screen flex items-center justify-center p-4 overflow-hidden" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="bg-background text-on-background min-h-screen flex items-center justify-center p-4 overflow-hidden relative" style={{ fontFamily: "'Inter', sans-serif" }}>
+      <div className="fixed top-4 sm:top-6 right-4 sm:right-6 z-50">
+        <ThemeToggle variant="compact" />
+      </div>
       <style>{`
-        :root { --neon-glow: rgba(195, 204, 140, 0.3); --error-glow: rgba(255, 180, 171, 0.3); }
+        .dark { --neon-glow: rgba(195, 204, 140, 0.3); --error-glow: rgba(255, 180, 171, 0.3); }
       `}</style>
       <div className="scanline"></div>
       <div className="fixed top-8 left-8 hidden lg:block opacity-40 pointer-events-none">
@@ -83,8 +92,12 @@ export default function Login() {
       <main className="w-full max-w-lg relative z-20 px-2 sm:px-0">
         <div className="flex flex-col items-center mb-6 sm:mb-10">
           <div className="flex items-center gap-3 sm:gap-6 mb-3 sm:mb-4">
-            <div className="w-12 sm:w-20 h-12 sm:h-20">
-              <img className="w-full h-full object-contain" alt="Official Indian Army crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp0r2dcvoxSahpWSE-_Sldv-NgFupovcUsvs6inV132DduCYowUoSy3ly3pWzncfMW90r8W2KRIBhwIMJ7JCECROXmlGVWGx7kzyutwMtG_dzFV0kyzWamlFw9fqirgR6ljLrpD9isBmombsdTfTYhJbddsLz8ZEfmCPsulfenQF9DTZ6bZhPSnJDXHK16gkX9cEkRgEgXKR3YHRo_WUhsUS5fRbLvdOWXZmD561UYnsVWGY0j7d37x11DfUJqrHa0VKT5VsoTp6g" />
+            <div className="w-14 sm:w-20 h-14 sm:h-20 flex items-center justify-center">
+              <img
+                className="w-full h-full object-contain tactical-logo"
+                alt="Official Indian Army 505 Army Base Workshop Crest"
+                src="/shield-logo.png"
+              />
             </div>
             <div className="h-12 sm:h-16 w-px bg-outline-variant/30"></div>
             <div className="text-left">
